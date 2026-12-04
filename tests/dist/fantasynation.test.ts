@@ -33,4 +33,8 @@ describe('FantasyNation page', () => {
   it('the diagram has an accessible title', () => {
     expect(page.querySelector('#warband-ai svg title')?.text).toContain('Warband brain');
   });
+
+  it('states that the game is not yet playable end to end', () => {
+    expect(page.text).toContain('not yet playable end to end');
+  });
 });

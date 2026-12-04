@@ -10,7 +10,7 @@ const rows: [string, string | undefined][] = [
   ['Timeline', d.timeline],
   ['Tech', d.tech.join(' · ') || undefined],
   ['Platform', d.platform],
-  ['Status', statusLabel(d.status)],
+  ['Status', d.statusDetail ?? statusLabel(d.status)],
   ['Scope', d.scope],
   ['Built with', d.builtWith],
 ];

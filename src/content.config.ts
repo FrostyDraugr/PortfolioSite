@@ -11,6 +11,7 @@ const projects = defineCollection({
       cardRole: z.string(),
       meta: z.string(),                       // card meta line, e.g. "UE5 · C++ · 2023"
       status: z.enum(['alpha', 'shipped', 'school', 'ongoing', 'shelved']),
+      statusDetail: z.string().optional(),    // overrides the status label in the facts box
       order: z.number(),
       featured: z.boolean().default(false),
       page: z.boolean().default(true),
