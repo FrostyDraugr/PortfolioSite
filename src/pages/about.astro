@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro';
+import Ornament from '../components/Ornament.astro';
+import { site } from '../data/site';
+
+const work = [
+  { when: '2024 – now', where: 'Somatoform', what: 'On-call programmer, Radiant Elusion' },
+  { when: '2024', where: 'Floofcorp', what: 'Designer and junior producer (Unreal Engine)' },
+  { when: '2023', where: 'Amplifier Studios (Embracer Group)', what: 'Lead programmer: designed and built systems for a prototype' },
+  { when: '2021 – 2022', where: 'Wanderword', what: "Content designer: lead programmer on Bard's Tale, UI/UX on Pathfinder: Shardfall" },
+];
+const education = [
+  { when: '2022 – 2025', where: 'FutureGames', what: 'Game Programming' },
+  { when: '2019 – 2021', where: 'Changemaker', what: 'Indie Game Development' },
+  { when: '2012 – 2015', where: 'NTI Luleå', what: 'Technical Programme' },
+];
+const skills = ['Unreal Engine', 'Unity', 'C++', 'C#', 'Blender', 'Substance Painter', 'Git', 'Perforce', 'Jira', 'Confluence'];
+---
+<Base title="About" description={`About ${site.name}, ${site.role} in ${site.location}.`}>
+  <div class="wrap about">
+    <p class="kicker">{site.role} · {site.location}</p>
+    <h1>About</h1>
+    <div class="bio">
+      <p>I'm a technical designer who likes a hard problem and a good team. I design systems, then build them myself, in Unreal, Unity or an engine of my own.</p>
+      <p>I started in tabletop: as lead adventure designer and co-author of <i>Under the Cover of Stars</i> I won a 2023 ENnie Award (Gold, Best Organized Play). Since then I've shipped an audio-only game on Alexa, built UI for a Pathfinder adventure, led programming on student and studio prototypes, and I'm now building FantasyNation, a fully simulated fantasy sandbox.</p>
+      <p>I've also run my own company since 2019.</p>
+    </div>
+
+    <Ornament label="Experience" />
+    <ul class="timeline">{work.map((w) => <li><span class="when">{w.when}</span><b>{w.where}</b><span class="what">{w.what}</span></li>)}</ul>
+
+    <Ornament label="Education" />
+    <ul class="timeline">{education.map((w) => <li><span class="when">{w.when}</span><b>{w.where}</b><span class="what">{w.what}</span></li>)}</ul>
+
+    <Ornament label="Tools" />
+    <ul class="skills">{skills.map((s) => <li>{s}</li>)}</ul>
+
+    <p class="langs">Swedish (native) · English (fluent)</p>
+  </div>
+</Base>
+<style>
+  .about { padding-top: 56px; }
+  h1 { font-size: clamp(34px, 5vw, 54px); margin: 10px 0 20px; }
+  .bio { max-width: 64ch; }
+  .bio p { color: var(--muted); font-size: 17px; margin-bottom: 14px; }
+  .timeline { list-style: none; padding: 0; }
+  .timeline li { display: grid; grid-template-columns: 130px 1fr; column-gap: 20px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .when { font: 12px var(--font-mono); color: var(--accent); grid-row: span 2; padding-top: 3px; }
+  .what { color: var(--muted); font-size: 14px; }
+  .skills { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .skills li { font: 500 12px var(--font-mono); color: var(--muted); border: 1px solid var(--line); padding: 4px 10px; border-radius: 5px; }
+  .langs { margin-top: 24px; color: var(--muted); font-size: 14px; }
+  @media (max-width: 560px) { .timeline li { grid-template-columns: 1fr; } .when { grid-row: auto; } }
+</style>
