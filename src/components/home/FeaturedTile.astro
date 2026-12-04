@@ -15,7 +15,8 @@ const href = url(`/projects/${project.id}/`);
     <span class="badge">{statusLabel(d.status)}</span>
   </a>
   <div class="body">
-    <h3><a href={href}>{d.title}</a> <span class="sr-only">({statusLabel(d.status)})</span></h3>
+    <h3><a href={href}>{d.title}</a></h3>
+    <span class="sr-only">Status: {statusLabel(d.status)}</span>
     <p>{d.summary}</p>
     <ul class="tags">{d.tech.map((t) => <li>{t}</li>)}<li>{d.timeline}</li></ul>
   </div>
