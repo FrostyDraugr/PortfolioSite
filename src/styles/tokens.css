@@ -1,0 +1,17 @@
+:root {
+  --bg: #0f0e0c;
+  --surface: #181613;
+  --surface-2: #211e1a;
+  --line: #2e2a24;
+  --text: #ece6da;
+  --muted: #a39a8b;
+  --accent: #e0a458;
+  --accent-ink: #1a1206;
+  --sage: #8fb08a;
+  --rust: #c9785b;
+  --font-head: 'Fraunces', Georgia, serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --gutter: clamp(16px, 4vw, 32px);
+  --max: 1100px;
+}

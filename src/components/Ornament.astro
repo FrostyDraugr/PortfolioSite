@@ -1,0 +1,11 @@
+---
+interface Props { label: string; id?: string }
+const { label, id } = Astro.props;
+---
+<div class="orn" id={id}><span aria-hidden="true">✦</span><h2>{label}</h2><span aria-hidden="true">✦</span></div>
+<style>
+  .orn { display: flex; align-items: center; gap: 14px; margin: 48px 0 20px; color: var(--accent); }
+  .orn::before, .orn::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--line) 20%, var(--line) 80%, transparent); }
+  h2 { font-size: 22px; color: var(--text); }
+  span { font-size: 11px; }
+</style>

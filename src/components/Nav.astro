@@ -1,0 +1,23 @@
+---
+import { site } from '../data/site';
+import { url } from '../lib/url';
+---
+<nav class="nav wrap" aria-label="Main">
+  <a class="logo" href={url('/')}>{site.name}<span>.</span></a>
+  <ul>
+    <li><a href={url('/#projects')}>Projects</a></li>
+    <li><a href={url('/about/')}>About</a></li>
+    {site.cvAvailable && <li><a class="cv" href={url('/cv.pdf')}>CV ↓</a></li>}
+  </ul>
+</nav>
+<style>
+  .nav { display: flex; justify-content: space-between; align-items: center; padding-block: 18px; border-bottom: 1px solid var(--line); }
+  .logo { font: 650 19px var(--font-head); text-decoration: none; }
+  .logo span { color: var(--accent); }
+  ul { display: flex; gap: 24px; list-style: none; padding: 0; font-size: 14px; }
+  a { color: var(--muted); text-decoration: none; }
+  a:hover { color: var(--text); }
+  .logo, .cv { color: var(--text); }
+  .cv { color: var(--accent); }
+  @media (max-width: 480px) { ul { gap: 14px; } }
+</style>
