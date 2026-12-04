@@ -1,0 +1,26 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { statusLabel } from '../../lib/projects';
+
+interface Props { data: CollectionEntry<'projects'>['data'] }
+const { data: d } = Astro.props;
+const rows: [string, string | undefined][] = [
+  ['Role', d.role],
+  ['Team', d.team],
+  ['Timeline', d.timeline],
+  ['Tech', d.tech.join(' · ') || undefined],
+  ['Platform', d.platform],
+  ['Status', statusLabel(d.status)],
+  ['Scope', d.scope],
+  ['Built with', d.builtWith],
+];
+---
+<dl class="facts">
+  {rows.filter(([, v]) => v).map(([k, v]) => (<><dt>{k}</dt><dd>{v}</dd></>))}
+</dl>
+<style>
+  .facts { display: grid; grid-template-columns: auto 1fr; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); align-self: start; }
+  dt, dd { padding: 9px 18px; border-bottom: 1px solid var(--line); font-size: 14px; }
+  dt { font: 500 11px var(--font-mono); color: var(--accent); text-transform: uppercase; letter-spacing: .08em; padding-top: 12px; }
+  dt:nth-last-of-type(1), dd:nth-last-of-type(1) { border-bottom: 0; }
+</style>

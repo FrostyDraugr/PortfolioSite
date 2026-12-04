@@ -1,0 +1,59 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import FactsBox from '../../components/project/FactsBox.astro';
+import HeroMedia from '../../components/project/HeroMedia.astro';
+import ProjectNav from '../../components/project/ProjectNav.astro';
+import { neighbours, statusLabel } from '../../lib/projects';
+import { url } from '../../lib/url';
+
+export async function getStaticPaths() {
+  const all = await getCollection('projects');
+  return all.filter((p) => p.data.page).map((p) => ({ params: { slug: p.id }, props: { project: p, all } }));
+}
+
+interface Props { project: CollectionEntry<'projects'>; all: CollectionEntry<'projects'>[] }
+const { project, all } = Astro.props;
+const d = project.data;
+const { Content } = await render(project);
+const { prev, next } = neighbours(all, project.id);
+---
+<Base title={d.title} description={d.summary}>
+  <article class="wrap project">
+    <p class="crumb"><a href={url('/#projects')}>Projects</a> / {d.title}</p>
+    <header class="title">
+      <h1>{d.title}</h1>
+      <span class="badge">{statusLabel(d.status)}</span>
+    </header>
+    <p class="sub">{d.summary}</p>
+
+    <div class="top">
+      <HeroMedia hero={d.hero} />
+      <FactsBox data={d} />
+    </div>
+
+    <div class="prose"><Content /></div>
+
+    {d.links.length > 0 && (
+      <ul class="links">{d.links.map((l) => <li><a href={l.url} target="_blank" rel="noopener">{l.label} ↗</a></li>)}</ul>
+    )}
+
+    <ProjectNav prev={prev} next={next} />
+  </article>
+</Base>
+<style>
+  .project { padding-top: 40px; }
+  .crumb { font: 12px var(--font-mono); color: var(--muted); margin-bottom: 14px; }
+  .crumb a { color: var(--accent); text-decoration: none; }
+  .title { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+  h1 { font-size: clamp(34px, 5vw, 54px); }
+  .badge { font: 500 11px var(--font-mono); border: 1px solid var(--accent); color: var(--accent); padding: 4px 9px; border-radius: 999px; letter-spacing: .06em; }
+  .sub { color: var(--muted); font-size: 18px; margin: 10px 0 26px; max-width: 62ch; }
+  .top { display: grid; grid-template-columns: 1.7fr 1fr; gap: 20px; }
+  .prose { margin-top: 32px; max-width: 72ch; }
+  .prose :global(h2) { font-size: 22px; margin: 28px 0 8px; }
+  .prose :global(p) { color: var(--muted); margin-bottom: 12px; }
+  .links { list-style: none; padding: 0; display: flex; gap: 18px; flex-wrap: wrap; margin-top: 28px; font-size: 14px; }
+  .links a { color: var(--accent); }
+  @media (max-width: 820px) { .top { grid-template-columns: 1fr; } }
+</style>

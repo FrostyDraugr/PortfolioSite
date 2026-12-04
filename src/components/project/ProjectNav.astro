@@ -1,0 +1,16 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { url } from '../../lib/url';
+interface Props { prev?: CollectionEntry<'projects'>; next?: CollectionEntry<'projects'> }
+const { prev, next } = Astro.props;
+---
+<nav class="pnav" aria-label="More projects">
+  {prev ? <a class="prev" href={url(`/projects/${prev.id}/`)}>← {prev.data.title}</a> : <span></span>}
+  {next ? <a class="next" href={url(`/projects/${next.id}/`)}>{next.data.title} →</a> : <span></span>}
+</nav>
+<style>
+  .pnav { display: flex; justify-content: space-between; gap: 16px; margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 14px; }
+  a { text-decoration: none; color: var(--muted); }
+  a:hover { color: var(--accent); }
+  .next { text-align: right; }
+</style>

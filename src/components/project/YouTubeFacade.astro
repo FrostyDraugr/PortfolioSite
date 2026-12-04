@@ -1,0 +1,29 @@
+---
+import { youtubeThumb, youtubeEmbed } from '../../lib/youtube';
+interface Props { id: string; title: string }
+const { id, title } = Astro.props;
+---
+<button class="yt" type="button" data-embed={youtubeEmbed(id)} data-title={title} aria-label={`Play video: ${title}`}>
+  <img src={youtubeThumb(id)} alt="" loading="lazy" width="480" height="360" />
+  <span class="play" aria-hidden="true">▶</span>
+</button>
+<script>
+  for (const btn of document.querySelectorAll<HTMLButtonElement>('button.yt')) {
+    btn.addEventListener('click', () => {
+      const f = document.createElement('iframe');
+      f.src = btn.dataset.embed!;
+      f.title = btn.dataset.title ?? 'Video';
+      f.allow = 'autoplay; encrypted-media; picture-in-picture';
+      f.allowFullscreen = true;
+      f.className = 'yt-frame';
+      btn.replaceWith(f);
+    }, { once: true });
+  }
+</script>
+<style>
+  .yt { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; padding: 0; cursor: pointer; background: #000; }
+  .yt img { width: 100%; height: 100%; object-fit: cover; opacity: .85; }
+  .play { position: absolute; inset: 0; margin: auto; width: 68px; height: 48px; display: grid; place-items: center; border-radius: 12px; background: var(--accent); color: var(--accent-ink); font-size: 20px; }
+  .yt:hover img { opacity: 1; }
+  :global(.yt-frame) { width: 100%; aspect-ratio: 16 / 9; border: 0; display: block; }
+</style>
