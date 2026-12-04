@@ -16,7 +16,7 @@ builtWith: AI coding agents, directed by my specs and reviews
 hero:
   type: image
   src: ../../assets/projects/fantasynation/hero.png
-  alt: FantasyNation world map with warbands moving between settlements
+  alt: FantasyNation world map with territory tint, 30 days into a generated world
 thumb: ../../assets/projects/fantasynation/thumb.png
 thumbAlt: FantasyNation world map
 ---
@@ -27,6 +27,9 @@ import BarChart from '../../components/dive/BarChart.astro';
 import Stat from '../../components/dive/Stat.astro';
 import Learned from '../../components/dive/Learned.astro';
 import WarbandBrain from '../../components/diagrams/WarbandBrain.astro';
+import { Image } from 'astro:assets';
+import battleImg from '../../assets/projects/fantasynation/battle.png';
+import moistureImg from '../../assets/projects/fantasynation/worldgen-moisture.png';
 
 ## The goal
 
@@ -92,6 +95,10 @@ When one side pulled back from a fight, the enemy froze and re-formed instead of
   result="Verified with the battle benchmark's determinism hashes, so the change can't silently alter other fights."
 />
 
+
+<Figure caption="Fig 3: the allies debug battle, 8 seconds in.">
+  <Image src={battleImg} alt="Top-down tactical battle: the player's warband and an AI ally against a larger orc host" widths={[640, 1100]} sizes="(max-width: 820px) 100vw, 1000px" />
+</Figure>
 </section>
 
 <section class="dive" id="worlds">
@@ -102,4 +109,8 @@ When one side pulled back from a fight, the enemy froze and re-formed instead of
 
 Every seed builds a new continent. Biomes follow moisture, forests slow movement, and settlements choose the best walkable spot they can find, so geography shapes where wars happen.
 
+
+<Figure caption="Fig 4: the moisture debug view that drives biome placement.">
+  <Image src={moistureImg} alt="Generated continent coloured by moisture, from dry to wet" widths={[640, 1100]} sizes="(max-width: 820px) 100vw, 1000px" />
+</Figure>
 </section>
