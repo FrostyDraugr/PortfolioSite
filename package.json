@@ -1,11 +1,7 @@
 {
   "name": "portfolio",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
-  "directories": {
-    "doc": "docs"
-  },
+  "private": true,
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
@@ -14,8 +10,6 @@
     "test:unit": "vitest run tests/unit",
     "test": "astro build && vitest run"
   },
-  "keywords": [],
-  "author": "",
   "license": "ISC",
   "type": "module",
   "engines": {
