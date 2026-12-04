@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { loadPage } from './helpers';
+import { loadPage, href } from './helpers';
 
 const home = loadPage('/');
 
@@ -33,7 +33,7 @@ describe('home page', () => {
     const feat = home.querySelector('.featured');
     expect(feat?.querySelector('h3')?.text).toBe('FantasyNation');
     expect(feat?.text).toContain('EARLY ALPHA');
-    expect(feat?.querySelector('a')?.getAttribute('href')).toBe('/projects/fantasynation/');
+    expect(feat?.querySelector('a')?.getAttribute('href')).toBe(href('/projects/fantasynation/'));
   });
 
   it('lists six grid projects in order', () => {
@@ -52,7 +52,7 @@ describe('home page', () => {
     const card = home.querySelectorAll('#projects .card')[0];
     const hrefs = card.querySelectorAll('a').map((a) => a.getAttribute('href'));
     expect(hrefs).toContain('https://store.steampowered.com/app/3021220/');
-    expect(hrefs.some((h) => h?.startsWith('/projects/'))).toBe(false);
+    expect(hrefs.some((h) => h?.startsWith(href('/projects/')))).toBe(false);
   });
 
   it('hides the CV link while no public CV exists', () => {

@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { loadPage, DIST } from './helpers';
+import { loadPage, href, DIST } from './helpers';
 
 const PAGES = ['fantasynation', 'vaettir', 'bards-tale', 'shardfall', 'super-enucleation', 'under-the-cover-of-stars'];
 const FACTS = ['Role', 'Team', 'Timeline', 'Tech', 'Platform', 'Status'];
@@ -29,8 +29,8 @@ describe('project pages', () => {
 
   it('prev/next skip pages that do not exist', () => {
     const page = loadPage('/projects/vaettir/');
-    expect(page.querySelector('.pnav .prev')?.getAttribute('href')).toBe('/projects/fantasynation/');
-    expect(page.querySelector('.pnav .next')?.getAttribute('href')).toBe('/projects/bards-tale/');
+    expect(page.querySelector('.pnav .prev')?.getAttribute('href')).toBe(href('/projects/fantasynation/'));
+    expect(page.querySelector('.pnav .next')?.getAttribute('href')).toBe(href('/projects/bards-tale/'));
   });
 
   it('FantasyNation facts include scope and the AI disclosure', () => {
