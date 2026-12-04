@@ -17,6 +17,7 @@ const { id, title } = Astro.props;
       f.allowFullscreen = true;
       f.className = 'yt-frame';
       btn.replaceWith(f);
+      f.focus();
     }, { once: true });
   }
 </script>
