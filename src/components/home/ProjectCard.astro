@@ -1,0 +1,40 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import { url } from '../../lib/url';
+
+interface Props { project: CollectionEntry<'projects'> }
+const { project } = Astro.props;
+const d = project.data;
+const href = d.page ? url(`/projects/${project.id}/`) : d.externalUrl!;
+const external = !d.page;
+---
+<article class="card">
+  <a class="thumb" href={href} tabindex="-1" aria-hidden="true" {...(external ? { target: '_blank', rel: 'noopener' } : {})}>
+    <Image src={d.thumb} alt="" widths={[400, 800]} sizes="(max-width: 600px) 100vw, 360px" />
+    {d.status === 'ongoing' && <span class="live">ONGOING</span>}
+  </a>
+  <div class="body">
+    <h3><a href={href} {...(external ? { target: '_blank', rel: 'noopener' } : {})}>{d.title}</a></h3>
+    <p class="role">{d.cardRole}</p>
+    <p class="meta">{d.meta}</p>
+    {external && d.links.length > 0 && (
+      <p class="ext">{d.links.map((l) => <a href={l.url} target="_blank" rel="noopener">{l.label} ↗</a>)}</p>
+    )}
+  </div>
+</article>
+<style>
+  .card { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--surface); transition: border-color .2s, transform .2s; }
+  .card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .thumb { position: relative; display: block; aspect-ratio: 16 / 9; background: var(--surface-2); }
+  .thumb :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .live { position: absolute; top: 10px; left: 10px; font: 500 10px var(--font-mono); color: var(--accent); background: rgba(0,0,0,.6); padding: 3px 7px; border-radius: 999px; border: 1px solid #5a4528; }
+  .body { padding: 12px 14px 14px; }
+  h3 { font: 600 15px var(--font-body); }
+  h3 a { text-decoration: none; }
+  .role { color: var(--accent); font-size: 12px; margin: 2px 0 6px; }
+  .meta, .ext { font: 11px var(--font-mono); color: var(--muted); }
+  .ext { display: flex; gap: 12px; margin-top: 6px; }
+  .ext a:hover { color: var(--accent); }
+  @media (prefers-reduced-motion: reduce) { .card { transition: none; } .card:hover { transform: none; } }
+</style>

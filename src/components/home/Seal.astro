@@ -1,0 +1,16 @@
+---
+import { site } from '../../data/site';
+const a = site.award;
+---
+<aside class="seal" aria-label="Award">
+  <p class="kicker">{a.kicker}</p>
+  <p class="title">{a.title}</p>
+  <p class="detail">{a.detail} <i>{a.work}</i></p>
+</aside>
+<style>
+  .seal { border: 1px solid #5a4528; background: linear-gradient(160deg, #241c12, #17130e); border-radius: 10px; padding: 20px 22px; position: relative; }
+  .seal::after { content: "✦"; position: absolute; top: 14px; right: 16px; color: var(--accent); font-size: 14px; }
+  .kicker { font-size: 11px; letter-spacing: .1em; }
+  .title { font: 650 23px/1.2 var(--font-head); margin: 6px 0; }
+  .detail { color: var(--muted); font-size: 13px; }
+</style>
