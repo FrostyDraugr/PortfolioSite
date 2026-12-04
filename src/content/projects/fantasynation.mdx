@@ -21,4 +21,85 @@ thumb: ../../assets/projects/fantasynation/thumb.png
 thumbAlt: FantasyNation world map
 ---
 
-Body written in Task 6.
+import Beats from '../../components/dive/Beats.astro';
+import Figure from '../../components/dive/Figure.astro';
+import BarChart from '../../components/dive/BarChart.astro';
+import Stat from '../../components/dive/Stat.astro';
+import Learned from '../../components/dive/Learned.astro';
+import WarbandBrain from '../../components/diagrams/WarbandBrain.astro';
+
+## The goal
+
+The greatest open-world sandbox I can build: a living fantasy world where kingdoms raid, feud and go to war on their own, and the player carves out a place in it, from sellsword to ruler. Nothing is scripted, so every generated world plays out differently.
+
+## What I own
+
+Every system, from world generation to politics, world-map AI and tactical battles, plus the tools I use to measure them: an AI observer, a battle benchmark and debug presets.
+
+<nav class="toc" aria-label="Deep dives">
+  <a href="#warband-ai"><b>01</b> Reactive warband AI</a>
+  <a href="#disengage"><b>02</b> Battle disengage rework</a>
+  <a href="#worlds"><b>03</b> Generated worlds</a>
+</nav>
+
+<section class="dive" id="warband-ai">
+
+<p class="dive-kicker">✦ Deep dive 01 ✦</p>
+
+## Warbands that choose, and an observer that checks them
+
+Every AI warband weighs safety against ambition. To tune that balance without guessing, I built a headless observer that runs 120 in-game days and reports where warbands actually spend their time.
+
+<Beats
+  problem="Watching playtests one at a time couldn't show how the whole world's warbands behaved."
+  design="Safety (flee, defend) always beats ambition (patrol, raid, hunt, siege). Ambition uses multiplied scores, and a fixed order of interrupts decides when to re-think."
+  result="Measurable behaviour: every change is compared before and after across a whole simulated world."
+/>
+
+<div class="figs">
+  <Figure caption="Fig 1: the warband brain. Safety always wins; ambition runs until its dwell ends.">
+    <WarbandBrain />
+  </Figure>
+  <Figure caption="Fig 2: share of warband-days per action over a 120-day observer run (193 AI warbands).">
+    <BarChart label="Share of warband-days per action" rows={[
+      { label: 'Raid', value: 45.5 },
+      { label: 'Patrol', value: 18.1 },
+      { label: 'Pillaging', value: 9.4 },
+      { label: 'Hunt', value: 8.4 },
+      { label: 'Battle', value: 4.7 },
+      { label: 'Flee', value: 3.3 },
+      { label: 'Defend', value: 1.2 },
+    ]} />
+    <Stat value="193" label="AI warbands observed in one run" />
+  </Figure>
+</div>
+
+<Learned>Watching a playtest tells you something feels off; telemetry tells you where.</Learned>
+
+</section>
+
+<section class="dive" id="disengage">
+
+<p class="dive-kicker">✦ Deep dive 02 ✦</p>
+
+## Battle disengage rework
+
+When one side pulled back from a fight, the enemy froze and re-formed instead of chasing. That killed the tension of a retreat.
+
+<Beats
+  problem="Disengaging froze the enemy: its soldiers held position and re-formed, so retreats were free."
+  design="The enemy now follows and presses. Its soldiers step out of the lock, and a unit locked only with disengagers chases its partner."
+  result="Verified with the battle benchmark's determinism hashes, so the change can't silently alter other fights."
+/>
+
+</section>
+
+<section class="dive" id="worlds">
+
+<p class="dive-kicker">✦ Deep dive 03 ✦</p>
+
+## Generated worlds
+
+Every seed builds a new continent. Biomes follow moisture, forests slow movement, and settlements choose the best walkable spot they can find, so geography shapes where wars happen.
+
+</section>

@@ -1,0 +1,22 @@
+---
+import { scaleBars, type BarRow } from '../../lib/bars';
+interface Props { rows: BarRow[]; unit?: string; label: string }
+const { rows, unit = '%', label } = Astro.props;
+const scaled = scaleBars(rows);
+---
+<ul class="bars" aria-label={label}>
+  {scaled.map((r) => (
+    <li>
+      <span class="l">{r.label}</span>
+      <span class="t" aria-hidden="true"><i style={`width:${r.width.toFixed(1)}%`}></i></span>
+      <span class="v">{r.value}{unit}</span>
+    </li>
+  ))}
+</ul>
+<style>
+  .bars { list-style: none; padding: 0; }
+  li { display: grid; grid-template-columns: 90px 1fr 52px; gap: 10px; align-items: center; font-size: 13px; margin: 6px 0; }
+  .t { height: 12px; background: var(--surface-2); border-radius: 3px; overflow: hidden; }
+  .t i { display: block; height: 100%; background: var(--accent); border-radius: 3px; }
+  .v { font: 12px var(--font-mono); color: var(--muted); text-align: right; }
+</style>

@@ -1,0 +1,26 @@
+<svg role="img" aria-labelledby="wb-title wb-desc" viewBox="0 0 440 250" width="100%" font-family="Inter, sans-serif" font-size="12">
+  <title id="wb-title">Warband brain decision diagram</title>
+  <desc id="wb-desc">Decide() branches to Safety when a threat is seen, otherwise to Ambition. Safety holds Flee and Defend. Ambition holds Patrol, Raid, Hunt and Siege with multiplied scores and Patrol as the idle floor. Interrupt order: safety, flee, raid, defense, opportunity.</desc>
+  <defs><marker id="wb-ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#a39a8b"/></marker></defs>
+  <rect x="160" y="10" width="120" height="34" rx="6" fill="#211e1a" stroke="#e0a458"/>
+  <text x="220" y="32" fill="#ece6da" text-anchor="middle" font-weight="600">Decide()</text>
+  <path d="M200 44 L110 82" stroke="#a39a8b" marker-end="url(#wb-ar)"/>
+  <path d="M240 44 L330 82" stroke="#a39a8b" marker-end="url(#wb-ar)"/>
+  <text x="120" y="66" fill="#c9785b" font-size="11">threat seen</text>
+  <text x="300" y="66" fill="#a39a8b" font-size="11">otherwise</text>
+  <rect x="30" y="84" width="160" height="34" rx="6" fill="#2a1a14" stroke="#c9785b"/>
+  <text x="110" y="106" fill="#ece6da" text-anchor="middle" font-weight="600">SAFETY</text>
+  <rect x="250" y="84" width="160" height="34" rx="6" fill="#18201a" stroke="#8fb08a"/>
+  <text x="330" y="106" fill="#ece6da" text-anchor="middle" font-weight="600">AMBITION</text>
+  <g font-size="11" fill="#ece6da">
+    <rect x="30" y="134" width="74" height="26" rx="5" fill="#211e1a" stroke="#2e2a24"/><text x="67" y="151" text-anchor="middle">Flee</text>
+    <rect x="116" y="134" width="74" height="26" rx="5" fill="#211e1a" stroke="#2e2a24"/><text x="153" y="151" text-anchor="middle">Defend</text>
+    <rect x="250" y="134" width="74" height="26" rx="5" fill="#211e1a" stroke="#2e2a24"/><text x="287" y="151" text-anchor="middle">Patrol</text>
+    <rect x="336" y="134" width="74" height="26" rx="5" fill="#211e1a" stroke="#2e2a24"/><text x="373" y="151" text-anchor="middle">Raid</text>
+    <rect x="250" y="168" width="74" height="26" rx="5" fill="#211e1a" stroke="#2e2a24"/><text x="287" y="185" text-anchor="middle">Hunt</text>
+    <rect x="336" y="168" width="74" height="26" rx="5" fill="#211e1a" stroke="#2e2a24"/><text x="373" y="185" text-anchor="middle">Siege</text>
+  </g>
+  <text x="330" y="214" fill="#a39a8b" font-size="10.5" text-anchor="middle">scores multiply · patrol is the idle floor</text>
+  <text x="30" y="214" fill="#a39a8b" font-size="10.5">interrupt order:</text>
+  <text x="30" y="232" fill="#e0a458" font-size="10.5" font-family="JetBrains Mono, monospace">safety › flee › raid › defense › opportunity</text>
+</svg>

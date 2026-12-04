@@ -1,0 +1,15 @@
+---
+interface Props { problem: string; design: string; result: string }
+const { problem, design, result } = Astro.props;
+const beats = [['Problem', problem], ['Design', design], ['Result', result]];
+---
+<div class="beats">
+  {beats.map(([k, v]) => <div class="beat"><p class="k">{k}</p><p>{v}</p></div>)}
+</div>
+<style>
+  .beats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 18px 0 22px; max-width: none; }
+  .beat { border: 1px solid var(--line); border-radius: 10px; padding: 16px; background: var(--surface); }
+  .k { font: 500 11px var(--font-mono); color: var(--accent); letter-spacing: .1em; text-transform: uppercase; margin-bottom: 6px; }
+  .beat p:last-child { font-size: 14px; color: var(--text); margin: 0; }
+  @media (max-width: 760px) { .beats { grid-template-columns: 1fr; } }
+</style>

@@ -1,0 +1,9 @@
+---
+interface Props { caption: string }
+const { caption } = Astro.props;
+---
+<figure class="fig"><slot /><figcaption>{caption}</figcaption></figure>
+<style>
+  .fig { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); padding: 18px; margin: 0; }
+  figcaption { font: 12px var(--font-mono); color: var(--muted); margin-top: 10px; }
+</style>
